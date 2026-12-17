@@ -1,0 +1,4 @@
+# Execution flow
+The dashboard loads an exercise template, generates mock exercise and calibration phases, writes session CSV, calibrates, segments the exercise phase and compares summary metrics against the template. History records the mock patient and exercise. Deterministic category selection precedes Gemma phrasing and Piper playback.
+
+The dual CLI follows the same deterministic branch, logs the trend, then maps demo sliders to generator arguments. A second generator draws a 125 × 26 window from the synthetic training-data domain. MovementCNNPredictor classifies that second window. A deterministic issue takes priority. A confident CNN flag against acceptable rules requests review. The CLI calls Gemma and optionally Piper. DTW and ESP32 ingestion were not found on either route. The CLI is unsuitable as a faithful same-session fusion test.

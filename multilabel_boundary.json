@@ -1,0 +1,45 @@
+{
+  "train": 1080,
+  "validation": 216,
+  "fresh": 432,
+  "positive_counts": [
+    103,
+    151,
+    128,
+    85,
+    72,
+    96
+  ],
+  "old": {
+    "exact_six": 187,
+    "mismatches": [
+      30,
+      44,
+      73,
+      130,
+      2,
+      0
+    ]
+  },
+  "new": {
+    "exact_six": 400,
+    "mismatches": [
+      4,
+      5,
+      8,
+      14,
+      2,
+      0
+    ]
+  },
+  "labels": [
+    "short",
+    "far",
+    "fast",
+    "slow",
+    "irregular",
+    "compensatory"
+  ],
+  "reference": "Measured prescription cutoffs for range and active-window tempo; generator settings for waveform and chest",
+  "frozen": "v1 convolutional backbone and waveform/chest heads"
+}

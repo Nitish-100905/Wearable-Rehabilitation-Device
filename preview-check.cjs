@@ -1,0 +1,32 @@
+const {chromium}=require('playwright'),{spawn}=require('child_process'),assert=require('assert')
+const server=spawn('.venv/Scripts/python.exe',['preview-check.py'])
+const pass=require('crypto').randomUUID()
+server.stdin.end(pass+'\n')
+server.stderr.on('data',d=>{if(!String(d).startsWith('127.'))console.error(String(d))})
+server.stdout.once('data',async port=>{
+const b=await chromium.launch({channel:'chrome'})
+try{
+const p=await b.newPage({viewport:{width:1340,height:800}})
+p.setDefaultTimeout(6500)
+p.on('pageerror',e=>console.error(e.message))
+await p.goto('http://127.0.0.1:'+String(port).trim()+'/')
+await p.screenshot({path:'signin-new.png'})
+await p.setViewportSize({width:390,height:844})
+await p.screenshot({path:'signin-mobile.png'})
+await p.fill('[name=name]','Patient 8')
+await p.fill('[name=password]','wrong')
+await p.click('.signSubmit');await p.waitForSelector('[role=alert]')
+await p.fill('[name=password]',pass)
+await p.click('.signSubmit')
+await p.waitForSelector('.barCards')
+for(const width of [390,1340]){
+await p.setViewportSize({width,height:900})
+const panel=p.locator('.plainGraphs:visible').first()
+console.log(width,await p.evaluate(()=>document.documentElement.scrollWidth),await panel.innerText())
+await panel.screenshot({path:'session-bars-'+width+'.png'})
+}
+await p.locator('.reviewTitle select').selectOption({index:1})
+await p.waitForSelector('.sessionRecord[open] .barCards')
+console.log('Previous session',await p.locator('.sessionRecord[open] .barCards').innerText())
+}finally{server.kill();await b.close()}
+})

@@ -1,0 +1,53 @@
+{
+  "training": 2880,
+  "validation": 480,
+  "fresh": 768,
+  "groups": [
+    60,
+    10,
+    16
+  ],
+  "labels": [
+    "short",
+    "far",
+    "fast",
+    "slow",
+    "irregular",
+    "compensatory"
+  ],
+  "results": {
+    "original": {
+      "exact": 374,
+      "errors": [
+        54,
+        87,
+        95,
+        209,
+        10,
+        0
+      ]
+    },
+    "cutoff_assisted": {
+      "exact": 726,
+      "errors": [
+        8,
+        12,
+        10,
+        4,
+        10,
+        0
+      ]
+    },
+    "signal_cnn": {
+      "exact": 666,
+      "errors": [
+        28,
+        43,
+        9,
+        15,
+        8,
+        0
+      ]
+    }
+  }
+}

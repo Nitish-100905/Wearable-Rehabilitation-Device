@@ -1,0 +1,7 @@
+# Signal and prescription CNN
+
+Run train_signal.py in the project virtual environment. Evaluation uses the existing original multilabel.npz and cutoff-assisted multilabel_boundary.npz checkpoints. The new signal_cnn.npz is separate.
+
+The model sees synchronized calibrated channels, the selected channel waveform expressed relative to its prescribed target, an elapsed-time ramp relative to prescribed tempo, and the prescribed tolerances. No sample statistic, measured range, cutoff margin, rule outcome, DTW distance, comparator prediction or simulator setting enters its input tensor. The shared segmenter supplies repetition boundaries to all three models. Rule outcomes supply training and evaluation labels for range and tempo; the generator supplies the other two labels. This is supervised approximation of a specified standard using signals, not independently clinician-labeled movement quality.
+
+Conv1D filters and output heads are learned from scratch with Adam and independent binary cross-entropy. Repetition groups have disjoint seeds for training, validation and evaluation. Validation loss chooses the checkpoint. Evaluation scores every checkpoint on the same held-out repetitions at threshold 0.5 with the default prescription tolerances. Exact-set accuracy counts a repetition only when all six decisions match. See signal_cnn.json for counts per model and errors per label. Source data for this experiment are simulated. The current dashboard uses the signal CNN for newly completed sessions; earlier reports retain their recorded model outputs.

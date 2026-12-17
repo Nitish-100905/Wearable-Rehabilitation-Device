@@ -1,0 +1,6 @@
+# Remaining validation and limitations
+- No verified ESP32 wire protocol or capture fixture was present. esp32_frames accepts a firmware-specific decoder. Packet framing, transport, channel mapping, clock alignment, orientation and physical calibration require confirmation. The browser currently exposes simulation mode only.
+- The CNN evaluation uses the same simulator family for all splits, with primary elbow, index and palm examples. Other finger placements, device transfer and patient movements require new evaluation. Correct-class recall was 10/18. Academic results archived with the legacy checkpoints were reviewed without rerunning their original models.
+- Cross-session comparisons currently match exact prescription, placement, calibration and acquisition versions. A changed prescription starts a new series. Partial recordings and invalid metrics need clinician interpretation.
+- The development server and SQLite file are intended for local research. No external deployment, clinical validation or multi-user load testing was performed.
+- Local Piper synthesis succeeded with the installed English voice. Gemma generation remains unverified because the local Ollama endpoint was unavailable. HTTP workflows were tested without manual browser accessibility or visual review.

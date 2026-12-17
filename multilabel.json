@@ -1,0 +1,52 @@
+{
+  "source": "simulated sensor recordings; UCI template-duration ratios guide fast simulation",
+  "subject_counts": [
+    36,
+    8,
+    10
+  ],
+  "windows": [
+    1296,
+    288,
+    360
+  ],
+  "labels": [
+    "short",
+    "far",
+    "fast",
+    "slow",
+    "irregular",
+    "compensatory"
+  ],
+  "threshold": 0.5,
+  "exact_sets": 356,
+  "test_total": 360,
+  "short_fast_examples": 40,
+  "short_fast_both_detected": 40,
+  "short_fast_exact_sets": 40,
+  "precision": [
+    1.0,
+    0.9917355371900827,
+    0.9917355371900827,
+    0.9916666666666667,
+    1.0,
+    1.0
+  ],
+  "recall": [
+    1.0,
+    1.0,
+    1.0,
+    0.9916666666666667,
+    0.9944444444444445,
+    1.0
+  ],
+  "f1": [
+    1.0,
+    0.995850622406639,
+    0.995850622406639,
+    0.9916666666666667,
+    0.9972144846796658,
+    1.0
+  ],
+  "uci_fast_duration_ratio_median": 0.5091575091575091
+}
